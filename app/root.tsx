@@ -15,7 +15,7 @@ import { getRootErrorKind } from "~/rootError";
 import globalStyles from "~/styles/global.css?url";
 
 export const links: LinksFunction = () => [
-  { rel: "icon", type: "image/svg+xml", href: "/brand/keyflare-studio-logo.svg" },
+  { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
   { rel: "stylesheet", href: globalStyles },
 ];
 

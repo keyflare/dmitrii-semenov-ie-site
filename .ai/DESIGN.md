@@ -13,8 +13,10 @@ studio, with structure and confident asymmetry rather than a generic startup tem
 
 The current light-surface header logo is the owner's supplied `Frame 35.svg`, stored at
 `public/brand/keyflare-studio-wordmark.svg`. Preserve its 147:33 proportions and its complete
-wordmark/flame artwork; do not rebuild it as live text. The favicon uses the separate flame/keyhole
-symbol. The retained legacy dark wordmark has its own 145:39 aspect ratio.
+wordmark/flame artwork; do not rebuild it as live text. The favicon at `public/favicon.svg` uses the
+flame/keyhole artwork from this wordmark on a white (`#FFFFFF`) circular background. Its inset
+viewport has 7.2px horizontal and 3.6px vertical padding in the 64px canvas; keep the flame's
+original proportions. The retained legacy dark wordmark has its own 145:39 aspect ratio.
 
 ## Foundations And Ownership
 
