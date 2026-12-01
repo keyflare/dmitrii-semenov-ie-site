@@ -42,7 +42,7 @@ function renderWithRouter(element: React.ReactElement) {
 }
 
 describe("visual components", () => {
-  test("root links declare the square studio logo as an SVG favicon", async () => {
+  test("root links declare the dedicated studio SVG favicon", async () => {
     const { links } = await import("../../app/root");
 
     expect(links()).toEqual(
@@ -50,7 +50,7 @@ describe("visual components", () => {
         {
           rel: "icon",
           type: "image/svg+xml",
-          href: "/brand/keyflare-studio-logo.svg",
+          href: "/favicon.svg",
         },
       ]),
     );
