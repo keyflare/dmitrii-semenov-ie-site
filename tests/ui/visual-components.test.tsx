@@ -42,18 +42,27 @@ function renderWithRouter(element: React.ReactElement) {
 }
 
 describe("visual components", () => {
-  test("root links declare the dedicated studio SVG favicon", async () => {
+  test("root links declare a square PNG favicon for search engines", async () => {
     const { links } = await import("../../app/root");
 
     expect(links()).toEqual(
       expect.arrayContaining([
         {
           rel: "icon",
-          type: "image/svg+xml",
-          href: "/favicon.svg",
+          type: "image/png",
+          sizes: "192x192",
+          href: "/favicon.png",
         },
       ]),
     );
+
+    const png = readFileSync("public/favicon.png");
+    expect(png.subarray(0, 8)).toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+    const width = png.readUInt32BE(16);
+    const height = png.readUInt32BE(20);
+    expect(width).toBe(height);
+    expect(width).toBeGreaterThan(48);
+    expect(links()).toContainEqual(expect.objectContaining({ sizes: `${width}x${height}` }));
   });
 
   test("PageHeader renders an optional decorative page icon", async () => {

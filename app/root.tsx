@@ -15,7 +15,7 @@ import { getRootErrorKind } from "~/rootError";
 import globalStyles from "~/styles/global.css?url";
 
 export const links: LinksFunction = () => [
-  { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+  { rel: "icon", type: "image/png", sizes: "192x192", href: "/favicon.png" },
   { rel: "stylesheet", href: globalStyles },
 ];
 
