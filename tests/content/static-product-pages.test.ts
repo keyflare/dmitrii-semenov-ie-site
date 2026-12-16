@@ -125,6 +125,11 @@ describe("additional product-owned static pages", () => {
       "blog/amnezia-premium-apple-tv",
       "blog/amnezia-vpn-apple-tv",
       "blog/what-is-a-vpn",
+      "blog/amneziawg-3-1-upgrade",
+      "blog/amneziawg-export-config",
+      "blog/amneziawg-keenetic-apple-tv",
+      "blog/wireguard-no-internet",
+      "blog/wireguard-allowedips",
     ];
     const expected = locales.flatMap((locale) =>
       pages.map((page) => `/products/wgportal/${locale}${page ? `/${page}` : ""}`),

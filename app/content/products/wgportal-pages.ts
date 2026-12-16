@@ -24,6 +24,13 @@ const locales = [
   "vi",
   "zh-Hant",
 ];
+const selfHostedGuides = [
+  "blog/amneziawg-3-1-upgrade",
+  "blog/amneziawg-export-config",
+  "blog/amneziawg-keenetic-apple-tv",
+  "blog/wireguard-no-internet",
+  "blog/wireguard-allowedips",
+];
 const pages = [
   "",
   "privacy",
@@ -36,6 +43,7 @@ const pages = [
   "blog/amnezia-premium-apple-tv",
   "blog/amnezia-vpn-apple-tv",
   "blog/what-is-a-vpn",
+  ...selfHostedGuides,
 ];
 
 export const wgportalAdditionalPages = [
@@ -47,5 +55,6 @@ export const wgportalAdditionalPages = [
   "blog/amnezia-premium-apple-tv",
   "blog/amnezia-vpn-apple-tv",
   "blog/what-is-a-vpn",
+  ...selfHostedGuides,
   ...locales.flatMap((locale) => pages.map((page) => `${locale}${page ? `/${page}` : ""}`)),
 ];
