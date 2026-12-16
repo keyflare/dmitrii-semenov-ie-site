@@ -31,6 +31,11 @@ test("publishes the WG Portal website, blog, and App Store documents from the ta
       "/products/wgportal/blog/amnezia-premium-apple-tv",
       "/products/wgportal/blog/amnezia-vpn-apple-tv",
       "/products/wgportal/blog/what-is-a-vpn",
+      "/products/wgportal/blog/amneziawg-3-1-upgrade",
+      "/products/wgportal/blog/amneziawg-export-config",
+      "/products/wgportal/blog/amneziawg-keenetic-apple-tv",
+      "/products/wgportal/blog/wireguard-no-internet",
+      "/products/wgportal/blog/wireguard-allowedips",
     ]),
   );
   expect(productSiteSources.wgportal).toMatchObject({
