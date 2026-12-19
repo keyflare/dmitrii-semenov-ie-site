@@ -34,6 +34,7 @@ const selfHostedGuides = [
 const pages = [
   "",
   "privacy",
+  "website-privacy",
   "terms",
   "support",
   "blog",
@@ -48,6 +49,7 @@ const pages = [
 ];
 
 export const wgportalAdditionalPages = [
+  "website-privacy",
   "blog",
   "blog/bring-your-own-vpn-to-apple-tv",
   "blog/amneziawg-vs-wireguard",

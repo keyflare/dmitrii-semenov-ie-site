@@ -7,8 +7,8 @@
   },
   "wgportal": {
     "repository": "keyflare/WGPortal",
-    "tag": "site-v1.0.16",
-    "commit": "eb8352f9680f7e75563cf56404c8c86886999294",
+    "tag": "site-v1.0.17",
+    "commit": "bd50aed5ab8dd87c68078fe5ce038669d7f25ec1",
     "directory": "site/public"
   }
 }
