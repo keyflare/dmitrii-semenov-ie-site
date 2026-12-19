@@ -21,6 +21,7 @@ test("publishes the WG Portal website, blog, and App Store documents from the ta
     expect.arrayContaining([
       "/products/wgportal",
       "/products/wgportal/privacy",
+      "/products/wgportal/website-privacy",
       "/products/wgportal/support",
       "/products/wgportal/terms",
       "/products/wgportal/blog",

@@ -116,6 +116,7 @@ describe("additional product-owned static pages", () => {
     const pages = [
       "",
       "privacy",
+      "website-privacy",
       "terms",
       "support",
       "blog",
