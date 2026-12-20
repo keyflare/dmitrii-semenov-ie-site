@@ -38,6 +38,7 @@ test("publishes the WG Portal website, blog, and App Store documents from the ta
       "/products/wgportal/blog/wireguard-no-internet",
       "/products/wgportal/blog/wireguard-allowedips",
       "/products/wgportal/blog/best-amneziawg-client-apple-tv",
+      "/products/wgportal/blog/apple-tv-vpn-stability",
     ]),
   );
   expect(productSiteSources.wgportal).toMatchObject({

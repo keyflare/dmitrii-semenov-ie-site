@@ -45,6 +45,7 @@ const pages = [
   "blog/amnezia-vpn-apple-tv",
   "blog/what-is-a-vpn",
   "blog/best-amneziawg-client-apple-tv",
+  "blog/apple-tv-vpn-stability",
   ...selfHostedGuides,
 ];
 
@@ -59,6 +60,7 @@ export const wgportalAdditionalPages = [
   "blog/amnezia-vpn-apple-tv",
   "blog/what-is-a-vpn",
   "blog/best-amneziawg-client-apple-tv",
+  "blog/apple-tv-vpn-stability",
   ...selfHostedGuides,
   ...locales.flatMap((locale) => pages.map((page) => `${locale}${page ? `/${page}` : ""}`)),
 ];
