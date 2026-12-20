@@ -1,10 +1,11 @@
-import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { getPublicPaths } from "../../app/content/products/registry";
 import { installAnalyticsMarkup } from "../../scripts/analytics-publication";
 import { checkRouteOutput } from "../../scripts/check-routes";
+import { writeIndexNowKey } from "../../scripts/indexnow-key";
 
 describe("public analytics output", () => {
   test("requires one shared installation on every public HTML page and preserves root files", async () => {
@@ -28,7 +29,12 @@ describe("public analytics output", () => {
         "site-analytics.js",
       ])
         await writeFile(join(dir, file), "required");
-      expect(await checkRouteOutput(dir)).toEqual([]);
+      const key = "test-indexnow-key";
+      const keyFile = join(dir, `${key}.txt`);
+      await writeIndexNowKey(dir, key);
+      expect(await readFile(keyFile, "utf8")).toBe(key);
+      await expect(writeIndexNowKey(dir, "../bad-key")).rejects.toThrow("Invalid IndexNow");
+      expect(await checkRouteOutput(dir, key)).toEqual([]);
       const product = join(dir, "products/ratebench/privacy/index.html");
       await writeFile(
         product,
@@ -44,14 +50,16 @@ describe("public analytics output", () => {
       );
       await rm(join(dir, "CNAME"));
       await rm(join(dir, "app-ads.txt"));
-      const errors = await checkRouteOutput(dir);
-      expect(errors).toHaveLength(4);
+      await writeFile(keyFile, "wrong-key");
+      const errors = await checkRouteOutput(dir, key);
+      expect(errors).toHaveLength(5);
       expect(errors).toEqual(
         expect.arrayContaining([
           expect.stringContaining(`analytics in ${product}`),
           expect.stringContaining(`analytics in ${home}`),
           expect.stringContaining("CNAME"),
           expect.stringContaining("app-ads.txt"),
+          expect.stringContaining("IndexNow"),
         ]),
       );
     } finally {

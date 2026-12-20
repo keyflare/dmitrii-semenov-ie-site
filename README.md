@@ -49,6 +49,20 @@ Repository settings:
 Feature branches run checks but do not deploy.
 Merging to `main` is the release action.
 
+## IndexNow
+
+Set `INDEXNOW_KEY` as a GitHub Actions secret in the `github-pages` environment. The production
+build publishes the [verification file](https://www.indexnow.org/documentation) at
+`/<key>.txt`. To rotate the key, update the secret and deploy again.
+
+After Pages deploys, the workflow checks the live key and compares canonical pages with the last
+successful `indexnow-state` artifact. The first deployment, or the first after the artifact
+expires, establishes a baseline. Later deployments submit new, updated and removed URLs to
+IndexNow. If submission fails, rerun the deployment or let the next release retry the changes.
+
+Local builds and PR checks never send notifications. To test the verification file locally,
+run `INDEXNOW_KEY=local-test-key npm run check` and inspect `build/client/local-test-key.txt`.
+
 ## Product website releases
 
 Each published project-owned website is pinned in `product-sites.json` by GitHub repository,
