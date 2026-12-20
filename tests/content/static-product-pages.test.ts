@@ -132,6 +132,7 @@ describe("additional product-owned static pages", () => {
       "blog/wireguard-no-internet",
       "blog/wireguard-allowedips",
       "blog/best-amneziawg-client-apple-tv",
+      "blog/apple-tv-vpn-stability",
     ];
     const expected = locales.flatMap((locale) =>
       pages.map((page) => `/products/wgportal/${locale}${page ? `/${page}` : ""}`),
