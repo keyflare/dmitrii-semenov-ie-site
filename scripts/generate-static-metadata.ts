@@ -26,16 +26,17 @@ export function buildRobotsTxt(origin: string) {
   return ["User-agent: *", "Allow: /", `Sitemap: ${canonicalOrigin}/sitemap.xml`, ""].join("\n");
 }
 
+export function getSitemapPaths(paths: string[]) {
+  return paths.map(normalizeSitemapPath).filter((path) => !sitemapAliases.has(path));
+}
+
 export function buildSitemapXml(origin: string, paths: string[]) {
   const canonicalOrigin = normalizeOrigin(origin);
 
   return [
     `<?xml version="1.0" encoding="UTF-8"?>`,
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
-    ...paths
-      .map(normalizeSitemapPath)
-      .filter((path) => !sitemapAliases.has(path))
-      .map((path) => `  <url><loc>${canonicalOrigin}${path}</loc></url>`),
+    ...getSitemapPaths(paths).map((path) => `  <url><loc>${canonicalOrigin}${path}</loc></url>`),
     `</urlset>`,
     "",
   ].join("\n");

@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "npm run sync:product-sites && npm run generate:analytics && react-router dev",
-    "build": "npm run validate:content && npm run sync:product-sites && npm run generate:static && npm run generate:analytics && react-router build && tsx scripts/generate-404-page.ts && tsx scripts/stage-product-sites.ts",
+    "build": "npm run validate:content && npm run sync:product-sites && npm run generate:static && npm run generate:analytics && react-router build && tsx scripts/generate-404-page.ts && tsx scripts/stage-product-sites.ts && tsx scripts/indexnow-key.ts",
     "preview": "serve build/client",
     "typecheck": "react-router typegen && tsc --noEmit",
     "lint": "eslint .",
@@ -14,6 +14,7 @@
     "validate:content": "tsx scripts/validate-content.ts",
     "generate:analytics": "tsx scripts/generate-analytics.ts",
     "generate:static": "tsx scripts/generate-static-metadata.ts",
+    "indexnow:submit": "tsx scripts/indexnow.ts",
     "check:routes": "tsx scripts/check-routes.ts",
     "check": "npm run check:code && npm run build && npm run check:routes",
     "sync:product-sites": "tsx scripts/sync-product-sites.ts",

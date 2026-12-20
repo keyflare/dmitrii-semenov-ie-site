@@ -106,6 +106,18 @@ npm run check:routes
 
 Generated metadata and sitemap output must exclude draft and fixture products.
 
+## IndexNow
+
+Keep the `INDEXNOW_KEY` value in the `github-pages` environment secret. The build writes the
+verification file directly to `build/client/` when the key is set. Keep the file out of Git,
+client code, and the sitemap. The production workflow requires the key and checks the built file.
+
+Run `npm run indexnow:submit` only after a successful production deployment. The script verifies
+the live key and compares assembled HTML for `getSitemapPaths(getPublicPaths())` with the prior
+snapshot passed as a file argument. Without a snapshot it records a baseline. Keep the resulting
+`build/indexnow.json` outside the Pages artifact and save it in Actions only after success so
+failed submissions remain eligible on the next deploy.
+
 ## Custom 404 Output
 
 GitHub Pages serves unknown paths from the root `404.html` file. The production build generates this

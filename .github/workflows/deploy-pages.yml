@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -16,9 +17,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
     if: github.ref == 'refs/heads/main'
-    environment: github-pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,7 +35,9 @@ jobs:
           GH_TOKEN: ${{ secrets.PRODUCT_SITES_READ_TOKEN }}
           EXCHANGE_SITE_READ_KEY: ${{ secrets.EXCHANGE_SITE_READ_KEY }}
           WGPORTAL_SITE_READ_KEY: ${{ secrets.WGPORTAL_SITE_READ_KEY }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
         run: |
+          : "${INDEXNOW_KEY:?Set INDEXNOW_KEY in the github-pages environment.}"
           if [ -n "$GH_TOKEN" ]; then
             gh auth setup-git --hostname github.com
           elif [ -n "$EXCHANGE_SITE_READ_KEY" ] && [ -n "$WGPORTAL_SITE_READ_KEY" ]; then
@@ -72,12 +77,31 @@ jobs:
         with:
           path: build/client
 
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+      - name: Notify IndexNow of published changes
+        id: indexnow
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=indexnow-state" --jq '
+            .artifacts | map(select(.expired == false and .workflow_run.head_branch == "main"
+              and .workflow_run.head_repository_id == .workflow_run.repository_id))
+            | max_by(.created_at) | .workflow_run.id // empty')
+          if [ -n "$previous" ]; then
+            gh run download "$previous" --name indexnow-state --dir build/previous
+            npm run indexnow:submit -- build/previous/indexnow.json
+          else
+            npm run indexnow:submit
+          fi
+      - name: Save the last successful IndexNow snapshot
+        if: steps.indexnow.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: indexnow-state
+          path: build/indexnow.json
+          if-no-files-found: error
+          overwrite: true
