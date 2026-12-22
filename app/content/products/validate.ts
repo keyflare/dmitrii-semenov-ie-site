@@ -52,6 +52,10 @@ export function validateProducts(products: Product[]): string[] {
       errors.push(`Published product ${product.slug} is missing supportEmail`);
     }
 
+    if (product.websiteUrl !== undefined && !isValidHttpsUrl(product.websiteUrl)) {
+      errors.push(`Published product ${product.slug} has invalid websiteUrl`);
+    }
+
     if (product.platforms.length === 0) {
       errors.push(`Published product ${product.slug} is missing platforms`);
     }
@@ -97,6 +101,11 @@ export function validateProducts(products: Product[]): string[] {
 }
 
 function validateCardImages(product: Product, errors: string[]) {
+  const scale = product.cardIconScale;
+  if (scale !== undefined && (!Number.isFinite(scale) || scale <= 0)) {
+    errors.push(`${product.slug} cardIconScale must be a positive finite number.`);
+  }
+
   for (const field of ["cardIcon", "cardMedia"] as const) {
     const image = product[field];
     if (!image) continue;

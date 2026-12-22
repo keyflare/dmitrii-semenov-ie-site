@@ -7,13 +7,15 @@ is independent and must not be changed by website analytics work.
 
 `app/analytics/config.ts` is the typed source of counter IDs and route ownership:
 
-- Studio owns `/`, `/products/`, `/contact/`, `/privacy/`, and `/legal/`.
+- Studio owns `/`, `/products/`, `/contact/`, `/privacy/`, `/legal/` and the Baziro listing
+  under `/products/baziro/`. The separate site at `baziro.dev` manages its own analytics.
 - Palette Master owns its published `/products/palette-master/` pages.
 - Ratebench owns its published `/products/ratebench/` pages and retains counter **114223600**.
 - WG Portal owns its published `/products/wgportal/` pages.
 
 The exact page list comes from the published product registry. Every public page has exactly one
-owner. Products do not send pageviews or interactions to Studio. New public products need an
+owner. Products with their own counters keep their pageviews and interactions separate from
+Studio. New public products need an
 explicit ownership decision and focused coverage before release. Missing counter IDs block runtime
 generation. Counter reporting timezone is **Europe/Moscow (UTC+3)**.
 

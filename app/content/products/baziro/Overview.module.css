@@ -1,0 +1,90 @@
+.overview {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 5rem);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.hero h1,
+.features h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.hero h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.12em;
+  font-size: clamp(2.5rem, 7vw, 6.5rem);
+}
+
+.hero h1 img {
+  width: 1.15em;
+  height: auto;
+  margin-left: -0.1em;
+}
+
+.hero p {
+  max-width: 32ch;
+  margin: var(--space-5) 0 var(--space-8);
+  font-size: clamp(1.25rem, 2.1vw, 2rem);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.links,
+.documents {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.documents a {
+  color: var(--color-ink);
+}
+
+.graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0.5rem 0.5rem 0 var(--color-accent-amber);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 4rem);
+  border-top: var(--line-weight) solid var(--color-ink);
+  padding-top: var(--space-8);
+}
+
+.features h2 {
+  font-size: clamp(1.25rem, 2.2vw, 2rem);
+}
+
+.features p {
+  margin: var(--space-3) 0 0;
+  color: var(--color-ink-soft);
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .hero,
+  .features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero h1 {
+    font-size: 12vw;
+  }
+}

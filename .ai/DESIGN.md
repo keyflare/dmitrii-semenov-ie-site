@@ -109,8 +109,9 @@ The homepage and catalog share one responsive grid rule: three equal square card
 1200px and up, two at 761–1199px, and one at 760px and below. Preserve registry order; do not invent
 filler products. Retain a square wherever content fits, while narrow layouts and enlarged text can
 grow vertically to preserve readable copy and controls. Never clip descriptions or hide required
-links to force a square. Product actions form a download-only bottom rail, and a development
-banner remains visible until every planned platform has launched. Follow
+links to force a square. The bottom rail shows downloads or, for products with a separate
+`websiteUrl`, Learn more and Website. A development banner remains visible until every
+planned platform has launched. Follow
 [PRODUCT_CARDS.md](./PRODUCT_CARDS.md) for the shared card anatomy, automatic type labels and
 per-platform Coming Soon states.
 

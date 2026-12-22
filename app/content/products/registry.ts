@@ -1,7 +1,7 @@
 import { wgportalAdditionalPages } from "./wgportal-pages";
 import { hasProductTerms, type LocalProduct, type Product, type StaticProduct } from "./types";
 
-const staticPrerenderPaths = ["/", "/products", "/contact", "/privacy", "/legal"];
+export const studioPaths = ["/", "/products", "/contact", "/privacy", "/legal"];
 
 export const products: Product[] = [
   {
@@ -154,6 +154,43 @@ export const products: Product[] = [
       thirdPartyServices: ["Apple App Store", "Amnezia Premium (optional)"],
     },
   },
+  {
+    status: "published",
+    slug: "baziro",
+    name: "Baziro",
+    cardIcon: { src: "/media/cards/baziro-macos-icon.png", width: 256, height: 256 },
+    cardIconScale: 256 / 206, // Solar Ember has 25px of padding on each side.
+    cardMedia: {
+      kind: "illustration",
+      src: "/media/cards/baziro-mascot.webp",
+      alt: "Baziro’s cat mascot on a red and gold app icon.",
+      width: 1200,
+      height: 1024,
+    },
+    type: "desktop-app",
+    shortDescription:
+      "A native Git client for macOS with a live commit graph and a built-in terminal.",
+    platforms: ["macos"],
+    supportEmail: "support@keyflare.studio",
+    lastUpdated: "2026-12-22",
+    websiteUrl: "https://baziro.dev/",
+    storeLinks: {},
+    presentation: {
+      overview: { mode: "custom", componentKey: "baziro" },
+      support: { mode: "standard" },
+      privacy: { mode: "generated-with-mdx", contentKey: "baziro-privacy" },
+    },
+    privacyProfile: {
+      usesAdMob: false,
+      usesAnalytics: true,
+      usesCrashReporting: true,
+      usesSubscriptions: false,
+      hasAccounts: false,
+      collectsPersonalData: true,
+      requiresDataDeletionPage: false,
+      thirdPartyServices: ["Firebase Analytics", "Firebase Crashlytics"],
+    },
+  },
 ];
 
 export function getPublishedProducts() {
@@ -207,9 +244,9 @@ export function getProductPaths(product: Product): string[] {
 
 export function getPrerenderPaths() {
   const localProducts = getPublishedProducts().filter((product) => !product.staticSite);
-  return [...staticPrerenderPaths, ...localProducts.flatMap(getProductPaths)];
+  return [...studioPaths, ...localProducts.flatMap(getProductPaths)];
 }
 
 export function getPublicPaths() {
-  return [...staticPrerenderPaths, ...getPublishedProducts().flatMap(getProductPaths)];
+  return [...studioPaths, ...getPublishedProducts().flatMap(getProductPaths)];
 }

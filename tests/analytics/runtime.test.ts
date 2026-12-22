@@ -56,6 +56,9 @@ describe("website analytics ownership", () => {
       "/contact",
       "/privacy",
       "/legal",
+      "/products/baziro",
+      "/products/baziro/privacy",
+      "/products/baziro/support",
     ]);
   });
   test.each(getPublicPaths())("sends exactly one owning pageview for public page %s", (path) => {
@@ -72,6 +75,7 @@ describe("website analytics ownership", () => {
       products.map((product) => ({ ...product, status: "draft" })),
     );
     expect(config.sites.flatMap((site) => site.paths)).not.toContain("/products/palette-master");
+    expect(config.sites.flatMap((site) => site.paths)).not.toContain("/products/baziro");
   });
   test.each(["http://localhost:5173", "https://keyflare.studio", "https://preview.example"])(
     "sends nothing on %s",

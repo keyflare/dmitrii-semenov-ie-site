@@ -341,6 +341,7 @@ describe("visual components", () => {
     ["palette-master", "palette-master-ios-icon.png"],
     ["ratebench", "ratebench-ios-icon.png"],
     ["wgportal", "wg-portal-tvos-icon.png"],
+    ["baziro", "baziro-macos-icon.png"],
   ])("includes the local %s app icon in the card heading", async (slug, filename) => {
     const { ProductCard } = await import("../../app/components/ProductCard");
     const entry = products.find((item) => item.slug === slug)!;
