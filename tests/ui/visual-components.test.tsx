@@ -352,23 +352,18 @@ describe("visual components", () => {
     expect(heading).toContain(`data-card-outline-copy="">${entry.name}</span>`);
   });
 
-  test("The Ratebench card shows one released store and one upcoming store", async () => {
+  test("The Ratebench card shows both stores alongside the converter screenshot", async () => {
     const { ProductCard } = await import("../../app/components/ProductCard");
     const ratebench = products.find((entry) => entry.slug === "ratebench")!;
     const html = renderWithRouter(createElement(ProductCard, { product: ratebench }));
-    expect(html).toContain("In development");
+    expect(html).not.toContain("In development");
     expect(html).not.toContain("Android / iOS");
-    expect(html).toContain("Google Play");
-    expect(html).toContain("App Store");
-    expect(html.match(/>Coming Soon</g)).toHaveLength(1);
-    expect(html.match(/<a /g)).toHaveLength(2);
+    expect(html).toContain('data-store-icon="google-play"');
+    expect(html).toContain('data-store-icon="app-store"');
+    expect(html).not.toContain("Coming Soon");
     expect(html).not.toContain("/products/ratebench/terms/");
     expect(html).toContain('data-product-media="iphone"');
     expect(html).toContain('src="/media/cards/ratebench-converter.png"');
-    expect(html).not.toContain("apps.apple.com");
-    expect(html).toContain(
-      "https://play.google.com/store/apps/details?id=com.keyflare.exchange.android",
-    );
   });
 
   test("WG Portal uses its ring illustration with the shared outline", async () => {

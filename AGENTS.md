@@ -110,6 +110,13 @@ npm run check:routes
 `npm run check` is the main release gate. It runs content validation, typecheck, lint, formatting
 check, tests, build, and route-output checks.
 
+## Local Preview
+
+After every site change, start or refresh a local server for the current worktree and leave it
+running for the owner to try. Verify that the affected pages serve the latest changes and include
+clickable local links in the final response. If the usual port is busy with another project or
+worktree, use a free port.
+
 ## Critical Rules
 
 - Keep the site fully static. Do not introduce backend, CMS, runtime server, client-only public

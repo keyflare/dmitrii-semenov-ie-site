@@ -97,6 +97,7 @@ export const products: Product[] = [
     lastUpdated: "2026-07-26",
     storeLinks: {
       android: "https://play.google.com/store/apps/details?id=com.keyflare.exchange.android",
+      ios: "https://apps.apple.com/app/id6764822002",
     },
     staticSite: {
       hasTerms: true,

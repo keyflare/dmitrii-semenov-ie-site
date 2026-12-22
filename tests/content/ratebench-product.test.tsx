@@ -13,6 +13,7 @@ import { productSiteSources } from "../../scripts/product-site-sources";
 
 const androidStoreUrl =
   "https://play.google.com/store/apps/details?id=com.keyflare.exchange.android";
+const iosStoreUrl = "https://apps.apple.com/app/id6764822002";
 
 function getRatebench() {
   const ratebench = findPublishedProduct("ratebench");
@@ -34,7 +35,7 @@ describe("Ratebench product", () => {
       type: "mobile-app",
       platforms: ["android", "ios"],
       supportEmail: "support@keyflare.studio",
-      storeLinks: { android: androidStoreUrl },
+      storeLinks: { android: androidStoreUrl, ios: iosStoreUrl },
       staticSite: {
         hasTerms: true,
       },
@@ -74,18 +75,20 @@ describe("Ratebench product", () => {
       expect(html).toContain(`href="/products/ratebench/${page}/"`);
     }
     expect(html).toContain(`href="${androidStoreUrl}"`);
-    expect(html).toContain("iOS coming soon");
+    expect(html).toContain(`href="${iosStoreUrl}"`);
+    expect(html).not.toContain("coming soon");
   });
 
-  test("offers the live Android download and the planned iOS release in its catalog card", () => {
+  test("links to both Google Play and the App Store in its catalog card", () => {
     const html = renderWithRouter(createElement(ProductCard, { product: getRatebench() }));
     expect(html).toContain('href="/products/ratebench/"');
-    expect(html).toContain("In development");
+    expect(html).not.toContain("In development");
     expect(html).toContain(`href="${androidStoreUrl}"`);
     expect(html).toContain('aria-label="Google Play for Ratebench"');
-    expect(html).toContain("App Store");
-    expect(html.match(/>Coming Soon</g)).toHaveLength(1);
-    expect(html.match(/<a /g)).toHaveLength(2);
+    expect(html).toContain(`href="${iosStoreUrl}"`);
+    expect(html).toContain('aria-label="App Store for Ratebench"');
+    expect(html).not.toContain("Coming Soon");
+    expect(html.match(/<a /g)).toHaveLength(3);
   });
 
   test("hides store links for an in-development product", () => {
