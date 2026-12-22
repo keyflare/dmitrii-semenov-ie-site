@@ -17,6 +17,9 @@ Use the existing metadata:
 - `platforms` lists **all planned platforms**, including platforms that have not launched yet.
 - `storeLinks[platform]` contains a real published download/store URL for that platform. Omit it
   while that release is unavailable. Do not use placeholder URLs, store homepages or `#`.
+- `websiteUrl` selects two actions for a product with a separate HTTPS landing page, such as
+  Baziro. The card body and `Website` each open the landing page in a new tab. Only `Learn more`
+  opens the studio overview. Platform availability still determines the development banner.
 - `releaseStage: "in-development"` is reserved for a product with no available releases. Existing
   validation rejects store links alongside that flag. Remove the flag when the first platform
   launches; individual missing links continue to produce the development banner automatically.
@@ -37,13 +40,14 @@ Each card contains, in this order:
 1. The computed uppercase type label.
 2. The product name with its app icon, followed by the existing description.
 3. An optional `In development` banner.
-4. A bottom rail containing download/store actions only.
+4. A bottom rail containing either download actions or the two links selected by `websiteUrl`.
 
 Do not repeat a standalone Android/iOS/platform list below the description. Do not put feedback,
 Privacy, Terms, Support or Data deletion controls in the card's bottom rail. Those documents and
-contacts remain reachable on the product's own overview and document pages. The card itself
-continues to link to `/products/:slug/`; store actions are separate keyboard targets, never nested
-inside the overview link.
+contacts remain reachable on the product's own overview and document pages. By default, the card
+links to `/products/:slug/`. Keep the card link separate from the bottom controls so that hovering
+the card leaves both controls unhighlighted. With `websiteUrl`, the two visible links provide
+both keyboard targets, so the duplicate card link skips the tab order.
 
 ## Product Imagery
 
@@ -71,7 +75,10 @@ The heading icon comes from the corresponding native app project. Set `cardIcon.
 `height` to describe the local export. Its accessible name comes from the adjacent heading text.
 Palette Master uses `AppIcon.appiconset/IconLogo.png`, Ratebench uses the dark Xcode rendition of
 `Ratebench.icon`, and WG Portal uses the Back, Middle and Front layers of its tvOS App Store image
-stack.
+stack. Baziro uses the 256px Solar Ember rendition from its native `A06-solar-ember-upright.icns`.
+When a native icon includes transparent padding, set `cardIconScale` to its canvas height
+divided by the visible artwork height (256 / 206 for Baziro). Compare the visible top and
+right edges and height with neighboring icons on both grids. Keep the title layout unchanged.
 
 `ProductCardMedia` supports two treatments. The `iphone` treatment places an authentic screenshot
 in a stylized device frame. The `illustration` treatment places standalone artwork, such as the WG
@@ -100,6 +107,7 @@ Current source provenance:
 | `palette-master-gameplay.png` | Palette-Master: `store-assets/source/captures/01-relaxing-gameplay.png`                              | 1320 × 2868 |
 | `ratebench-converter.png`     | exchange: `aso/store-screenshots/.generated/run-8Oj9ct/raw/ios/ios-phone-pinned/en-US/converter.png` | 1206 × 2622 |
 | `wg-portal-ring.webp`         | WGPortal: `site/public/assets/portal-light.webp`                                                     | 998 × 960   |
+| `baziro-mascot.webp`          | Baziro: `website/public/demo/stack-baziro.webp`                                                      | 1200 × 1024 |
 
 Palette Master shows its real color-puzzle gameplay; Ratebench shows its real native iOS USD/BTC
 converter. The WG Portal illustration comes from the product site's hero with a transparent center
@@ -177,11 +185,12 @@ When a real iOS store URL is added, both links become active and the banner disa
 
 ## Current Products
 
-| Product        | Label       | Banner | Bottom rail                          |
-| -------------- | ----------- | ------ | ------------------------------------ |
-| Palette Master | MOBILE GAME | None   | Google Play, App Store — both active |
-| Ratebench      | MOBILE APP  | None   | Google Play, App Store — both active |
-| WG Portal      | TV APP      | None   | Apple TV — active                    |
+| Product        | Label       | Banner         | Bottom rail                          |
+| -------------- | ----------- | -------------- | ------------------------------------ |
+| Palette Master | MOBILE GAME | None           | Google Play, App Store — both active |
+| Ratebench      | MOBILE APP  | None           | Google Play, App Store — both active |
+| WG Portal      | TV APP      | None           | Apple TV — active                    |
+| Baziro         | DESKTOP APP | In development | Learn more, Website                  |
 
 ## Layout And Verification
 

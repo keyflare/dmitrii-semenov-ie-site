@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { BaziroOverview } from "./baziro/Overview";
 import { PaletteMasterOverview } from "./palette-master/Overview";
 import type { Product, ProductCustomOverviewKey } from "./types";
 
@@ -11,6 +12,7 @@ export const customProductOverviewPages: Record<
   ComponentType<CustomProductOverviewProps>
 > = {
   "palette-master": PaletteMasterOverview,
+  baziro: BaziroOverview,
 };
 
 export function getCustomProductOverview(key: ProductCustomOverviewKey) {

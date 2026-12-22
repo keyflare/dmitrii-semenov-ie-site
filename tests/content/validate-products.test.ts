@@ -34,6 +34,15 @@ describe("validateProducts", () => {
     expect(validateProducts([baseProduct])).toEqual([]);
   });
 
+  test.each(["", "/relative", "http://example.com", "javascript:alert(1)"])(
+    "rejects an invalid product website URL %s",
+    (websiteUrl) => {
+      expect(validateProducts([{ ...baseProduct, websiteUrl }])).toContain(
+        "Published product sample has invalid websiteUrl",
+      );
+    },
+  );
+
   test.each(["iphone", "illustration"] as const)(
     "accepts local %s card media with intrinsic dimensions and a description",
     (kind) => {
@@ -94,6 +103,12 @@ describe("validateProducts", () => {
 
     expect(errors).toContain("sample cardIcon.src must be a local image in /media/cards/.");
     expect(errors).toContain("sample cardIcon dimensions must be positive integers.");
+  });
+
+  test.each([0, -1, NaN, Infinity])("rejects invalid card icon scale %s", (cardIconScale) => {
+    expect(validateProducts([{ ...baseProduct, cardIconScale }])).toContain(
+      "sample cardIconScale must be a positive finite number.",
+    );
   });
 
   test("accepts published mobile games with standard presentation", () => {

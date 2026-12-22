@@ -4,12 +4,12 @@
   min-width: 0;
   container-type: inline-size;
 }
-.overviewLink {
+.cardLink {
   position: absolute;
   inset: 0;
   z-index: 1;
 }
-.overviewLink:focus-visible {
+.cardLink:focus-visible {
   outline: 3px solid var(--color-accent-blue);
   outline-offset: 5px;
 }
@@ -162,13 +162,13 @@
   }
 }
 @media (hover: hover) {
-  .cardShell:has(.overviewLink:hover) .card {
+  .cardShell:has(.cardLink:hover) .card {
     background: #fff9e980;
     box-shadow: 5px 5px 0 var(--color-ink);
     transform: translate(-2px, -2px);
   }
 }
-.cardShell:has(.overviewLink:active) .card {
+.cardShell:has(.cardLink:active) .card {
   box-shadow: 0 0 0 transparent;
   transform: translate(1px, 1px);
 }
@@ -191,8 +191,8 @@
   .card {
     transition: none;
   }
-  .cardShell:has(.overviewLink:hover) .card,
-  .cardShell:has(.overviewLink:active) .card {
+  .cardShell:has(.cardLink:hover) .card,
+  .cardShell:has(.cardLink:active) .card {
     transform: none;
   }
 }

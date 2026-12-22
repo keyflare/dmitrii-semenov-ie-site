@@ -1,6 +1,9 @@
 import type { Product, ProductPlatform, ProductType } from "./types";
 
-type CardProduct = Pick<Product, "type" | "platforms" | "storeLinks" | "releaseStage">;
+type CardProduct = Pick<
+  Product,
+  "type" | "platforms" | "storeLinks" | "releaseStage" | "websiteUrl"
+>;
 
 const productKinds: Record<ProductType, "APP" | "GAME"> = {
   "mobile-game": "GAME",
@@ -58,7 +61,8 @@ export function getProductCardModel(product: CardProduct) {
 
   return {
     typeLabel: `${prefix}${productKinds[product.type]}`,
-    downloads,
+    websiteUrl: product.websiteUrl,
+    downloads: product.websiteUrl ? [] : downloads,
     hasUnreleasedPlatforms: downloads.some(({ href }) => !href),
   };
 }

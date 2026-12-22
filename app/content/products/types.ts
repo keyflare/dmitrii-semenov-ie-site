@@ -17,7 +17,7 @@ export type PrivacyProfile = {
   thirdPartyServices: string[];
 };
 
-export const productCustomOverviewKeys = ["palette-master"] as const;
+export const productCustomOverviewKeys = ["palette-master", "baziro"] as const;
 
 export type ProductCustomOverviewKey = (typeof productCustomOverviewKeys)[number];
 
@@ -25,6 +25,7 @@ export const productMdxContentKeys = [
   "palette-master-overview",
   "palette-master-support",
   "palette-master-privacy",
+  "baziro-privacy",
 ] as const;
 
 export type ProductMdxContentKey = (typeof productMdxContentKeys)[number];
@@ -95,7 +96,9 @@ type ProductMetadata = {
   supportEmail: string;
   lastUpdated: string;
   storeLinks: Partial<Record<ProductPlatform, string>>;
+  websiteUrl?: string;
   cardIcon?: ProductCardImage;
+  cardIconScale?: number;
   cardMedia?: ProductCardMedia;
   theme?: ProductTheme;
   privacyProfile: PrivacyProfile;
