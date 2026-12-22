@@ -177,11 +177,11 @@ When a real iOS store URL is added, both links become active and the banner disa
 
 ## Current Products
 
-| Product        | Label       | Banner         | Bottom rail                                   |
-| -------------- | ----------- | -------------- | --------------------------------------------- |
-| Palette Master | MOBILE GAME | None           | Google Play, App Store — both active          |
-| Ratebench      | MOBILE APP  | In development | Google Play — active, App Store — Coming Soon |
-| WG Portal      | TV APP      | None           | Apple TV — active                             |
+| Product        | Label       | Banner | Bottom rail                          |
+| -------------- | ----------- | ------ | ------------------------------------ |
+| Palette Master | MOBILE GAME | None   | Google Play, App Store — both active |
+| Ratebench      | MOBILE APP  | None   | Google Play, App Store — both active |
+| WG Portal      | TV APP      | None   | Apple TV — active                    |
 
 ## Layout And Verification
 
